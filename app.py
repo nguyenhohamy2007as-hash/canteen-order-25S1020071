@@ -59,3 +59,34 @@ def them_vao_gio(ma_mon, so_luong):
 
     gio_hang[ma_mon] = so_luong_moi
     return True
+
+def xem_gio_hang():
+    if not gio_hang:
+        return 0
+
+    tong_tien = 0
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        if item is None:
+            continue
+        tong_tien += item["gia"] * so_luong
+
+    return tong_tien
+
+def xem_gio_hang():
+    if not gio_hang:
+        return 0
+
+    tong_tien = 0
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        if item is None:
+            continue
+        thanh_tien = item["gia"] * so_luong
+        tong_tien += thanh_tien
+        print(
+            f"{item['ten']} | SL: {so_luong} | "
+            f"Đơn giá: {item['gia']} | Thành tiền: {thanh_tien}"
+        )
+
+    return tong_tien
