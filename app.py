@@ -43,3 +43,19 @@ def them_vao_gio(ma_mon, so_luong):
     so_luong_hien_tai = gio_hang.get(ma_mon, 0)
     if so_luong_hien_tai + so_luong > item["con_lai"]:
         return False
+
+def them_vao_gio(ma_mon, so_luong):
+    if so_luong <= 0:
+        return False
+
+    item = _tim_mon(ma_mon)
+    if item is None:
+        return False
+
+    so_luong_hien_tai = gio_hang.get(ma_mon, 0)
+    so_luong_moi = so_luong_hien_tai + so_luong
+    if so_luong_moi > item["con_lai"]:
+        return False
+
+    gio_hang[ma_mon] = so_luong_moi
+    return True
