@@ -90,3 +90,83 @@ def xem_gio_hang():
         )
 
     return tong_tien
+
+def thanh_toan(tien_khach_dua):
+    if not gio_hang:
+        return -1
+
+    tong_tien_mon = 0
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        if item is None or so_luong > item["con_lai"]:
+            return -1
+        tong_tien_mon += item["gia"] * so_luong
+
+    can_thanh_toan = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < can_thanh_toan:
+        return -1
+
+    return tien_khach_dua - can_thanh_toan
+
+
+def thanh_toan(tien_khach_dua):
+    if not gio_hang:
+        return -1
+
+    tong_tien_mon = 0
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        if item is None or so_luong > item["con_lai"]:
+            return -1
+        tong_tien_mon += item["gia"] * so_luong
+
+    can_thanh_toan = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < can_thanh_toan:
+        return -1
+
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        item["con_lai"] -= so_luong
+
+    gio_hang.clear()
+    return tien_khach_dua - can_thanh_toan
+
+def thanh_toan(tien_khach_dua):
+    if not gio_hang:
+        return -1
+
+    tong_tien_mon = 0
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        if item is None or so_luong > item["con_lai"]:
+            return -1
+        tong_tien_mon += item["gia"] * so_luong
+
+    can_thanh_toan = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < can_thanh_toan:
+        return -1
+
+    return tien_khach_dua - can_thanh_toan
+
+
+def thanh_toan(tien_khach_dua):
+    if not gio_hang:
+        return -1
+
+    tong_tien_mon = 0
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        if item is None or so_luong > item["con_lai"]:
+            return -1
+        tong_tien_mon += item["gia"] * so_luong
+
+    can_thanh_toan = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < can_thanh_toan:
+        return -1
+
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        item["con_lai"] -= so_luong
+
+    gio_hang.clear()
+    return tien_khach_dua - can_thanh_toan
